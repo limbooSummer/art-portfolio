@@ -333,6 +333,69 @@ nav{justify-content:space-evenly}nav a{font-size:clamp(12px,3.4vw,15px)}
 }
 @media(max-width:820px){#home{padding-bottom:clamp(238px,63vw,340px)}#home #bio{text-wrap:balance}}
 
+@media(min-width:821px){
+ #home #honorText{gap:clamp(10px,1.03vw,19px);line-height:1.72;letter-spacing:.022em}
+
+}
+@media(max-width:820px){
+ #home #honorText{gap:9px;letter-spacing:0;font-size:clamp(14px,3.8vw,15px);width:89%;margin-inline:6% 5%}
+}
+#home #bio,#home #honorText p{text-wrap:pretty}
+#home #bio span,#honorText p span{display:inline-block}
+@media(min-width:821px) and (max-width:1100px){#home #honorText{width:42%;font-size:clamp(15px,1.49vw,16px);letter-spacing:0}}
+.certAlbum{min-width:0;align-self:start}
+#certs{position:relative;display:grid;grid-template-columns:55% minmax(0,1fr);align-items:center;gap:4%;padding:2.8% 5% 2.8% 2.5%;border:1px solid #c5af8d;background:linear-gradient(106deg,#ede6d6,#f8f4e9 68%,#f6f0e3);margin-bottom:32px}
+#certs:before{content:"";pointer-events:none;position:absolute;inset:7px;border:1px solid #ae8b554d}
+#certStack{width:100%;position:relative;aspect-ratio:1.56;display:block;cursor:zoom-in;touch-action:pan-y pinch-zoom;isolation:isolate}
+#certStack img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:78%;max-height:82%;box-shadow:0 5px 18px #4834172d,0 1px 3px #442d1e30;border:4px solid #fffcf6}
+#certStack img:first-child{z-index:3;transition:transform .3s ease}
+#certStack img:nth-child(2){z-index:2;left:auto;right:6%;max-height:76%;transform:rotate(5.5deg);filter:brightness(.95)}
+#certStack img:nth-child(3){z-index:1;right:auto;left:6%;max-height:76%;transform:rotate(-5.5deg);filter:brightness(.96)}
+#certStack img:nth-child(4){bottom:10%;transform:rotate(-1deg);max-height:81%;filter:brightness(.95)}
+@media(hover:hover){#certStack:hover img:first-child{transform:translateY(-4px)}}
+.certPanel{min-width:0;padding:16px 0;color:var(--ink);overflow-wrap:anywhere}
+.certMeta{display:flex;align-items:center;gap:18px;color:#8c3e2b;font-size:clamp(14px,1.15vw,18px);letter-spacing:.1em}
+.certMeta:before{content:"";flex:1;border-bottom:1px solid #af976568;order:1}
+#certCount{order:2;color:#756548;font:15px Georgia,serif;letter-spacing:.13em}
+#certEvent{font:600 clamp(20px,1.88vw,32px)/1.53 var(--song);letter-spacing:.045em;text-wrap:balance;margin:20px 0 9px}
+#certPrize{font:clamp(19px,1.5vw,26px)/1.65 var(--kai);color:var(--jade);letter-spacing:.06em}
+#certNote{white-space:pre-line;font:clamp(15px,1.18vw,19px)/1.7 var(--kai);color:#5a6054;text-wrap:pretty}
+#certNote:not(:empty){margin-top:7px}
+#certNav{display:flex;align-items:center;gap:clamp(6px,.9vw,16px);margin:8px auto 6px;width:83%;max-width:450px;justify-content:center}
+#certNav>button{border-radius:50%;border:1px solid #35594955;color:var(--jade);display:grid;place-items:center;width:38px;height:38px;flex:none}
+#certNav>button:hover{background:var(--jade);color:var(--paper)}
+#certChoices{position:relative;display:flex;flex:1;max-width:350px;overflow-x:auto;scrollbar-width:none;gap:2%;padding:4px 0}
+#certChoices::-webkit-scrollbar{display:none}
+#certChoices button{flex:none;width:23.5%;padding:3px;border:1px solid transparent;border-radius:2px;background:#eae4d6}
+#certChoices button:focus-visible{outline-offset:-2px}
+#certChoices img{width:100%;aspect-ratio:1.35;object-fit:contain}
+#certChoices [aria-pressed=true]{border-color:var(--red);background:#fffcf7}
+#certChoices button:hover{border-color:#8e714d}
+#certOpen{margin-top:24px;display:inline-flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #49665c73;font:16px var(--song);letter-spacing:.12em;color:var(--jade)}
+
+#certOpen:hover{color:var(--red)}
+#museumSet:not([hidden])+#exhibits:not(:empty){margin-top:32px}
+@media(max-width:950px){
+ #certs{gap:2%;grid-template-columns:51% minmax(0,1fr);padding-right:4.5%}
+ #certNav{width:94%;margin:8px auto 6px}
+ #certEvent{margin-top:12px}
+ #certStack img{border-width:2px}
+}
+@media(max-width:760px){
+ #certs{display:block;padding:5% 3% 6%;margin-bottom:24px}
+ #certStack{max-width:500px;margin:auto}
+ .certPanel{padding:12px 4% 0;max-width:510px;margin:auto}
+ #certNav{gap:9px;margin:7px auto 11px;width:92%}
+ #certNav>button{width:34px;height:34px}
+ #certEvent{font-size:clamp(18px,4.9vw,23px);margin:12px 0 5px;letter-spacing:.03em}
+ #certNote:not(:empty){margin-top:4px}
+ #certPrize{font-size:17px}
+ #certOpen{margin-top:10px;font-size:15px}
+ #certChoices button{padding:2px}
+ #certChoices img{min-height:34px}
+}
+
+
 </style>
 </head>
 <body>
@@ -386,18 +449,38 @@ nav{justify-content:space-evenly}nav a{font-size:clamp(12px,3.4vw,15px)}
 </section>
 <section id="honors">
 <div class="bar"><div class="heading"><h2>展览与证书</h2><span class="seal">荣</span></div></div>
-<div class="pairShow" id="museumSet"></div><div id="exhibits"></div><div id="certs" class="grid"></div>
+<div id="certs" role="region" aria-label="荣誉证书" aria-roledescription="轮播" hidden>
+  <div class="certAlbum">
+    <button id="certStack" type="button" aria-label="放大查看证书"></button>
+    <div id="certNav">
+      <button id="certPrev" type="button" aria-label="上一张证书"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12.5 3-7 7 7 7"/></svg></button>
+      <div id="certChoices"></div>
+      <button id="certNext" type="button" aria-label="下一张证书"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m7.5 3 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="certPanel">
+    <div aria-live="polite" aria-atomic="true">
+      <div class="certMeta"><span id="certDate"></span><span id="certCount"></span></div>
+      <h3 id="certEvent"></h3>
+      <p id="certPrize"></p>
+      <p id="certNote"></p>
+    </div>
+    <button id="certOpen" type="button">查看原图<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
+  </div>
+</div>
+
+<div class="pairShow" id="museumSet"></div><div id="exhibits"></div>
 <div id="noCert">展览记录待补充</div>
 </section>
 <footer><div class="signoff"><img alt="山河入墨" src="images/design-2.webp"><span id="wish"></span></div><div class="actions"><a href="#home">回到顶部 ↑</a></div></footer>
 </div></main>
 
-<dialog id="view" aria-label="画作详情">
+<dialog id="view" aria-label="作品与证书详情">
 <div id="stage"><img id="photo" alt=""></div>
 <button id="prev" class="go" aria-label="上一张">‹</button><button id="next" class="go" aria-label="下一张">›</button>
 <div id="desc"><h3></h3><p></p></div><div class="actions"><button id="zoom">放大</button></div></dialog>
 <div role="status" id="toast" hidden></div>
-<script id="payload" type="application/json">{"items":[{"id":"snow","title":"过雪山","year":2026,"month":11,"cat":"山水","note":"东乡区2026年中小学“忆长征峥嵘岁月 绘时代少年风华”主题书画展一等奖。","r":0.5357142857142857,"award":false,"src":"images/works/snow.jpg","thumb":"images/thumbs/snow.webp"},{"id":"river","title":"黄河落天走东海","year":2025,"month":8,"cat":"山水","note":"家乡博物馆参展作品。明黄与青绿相接，水从群山之间倾泻而下。","r":0.46176046176046176,"award":false,"src":"images/works/river.jpg","thumb":"images/thumbs/river.webp","museum":true},{"id":"summits","title":"群峰竞秀","year":2025,"month":8,"cat":"山水","note":"家乡博物馆参展作品。山峰之间大幅留白，近处的石桥和溪流隐约可见。","r":0.4510218463706836,"award":false,"src":"images/works/summits.jpg","thumb":"images/thumbs/summits.webp","museum":true},{"title":"万木争春","year":2023,"month":10,"id":"spring","cat":"山水","note":"峰峦之间，一座石桥把两岸的树影连在了一起。","award":false,"r":1.0166666666666666,"src":"images/works/spring.jpg","thumb":"images/thumbs/spring.webp"},{"id":"mist","title":"雾雯芳菲","year":2025,"month":0,"cat":"山水","note":"层层云雾绕过山腰，近处的树木和屋舍临水而立。","r":0.6448362720403022,"award":false,"src":"images/works/mist.jpg","thumb":"images/thumbs/mist.webp"},{"id":"jade","title":"青绿山水习作","year":2025,"month":0,"cat":"山水","note":"青绿山石间点缀着淡粉，屋舍与红叶掩映在山谷里。","r":0.46142754145638065,"award":false,"src":"images/works/jade.jpg","thumb":"images/thumbs/jade.webp"},{"title":"碧水长流","year":2022,"month":0,"id":"stream","cat":"山水","note":"白练从左侧山崖落下，汇入近处的溪流。","award":false,"r":0.6417112299465241,"src":"images/works/stream.jpg","thumb":"images/thumbs/stream.webp"},{"title":"丹顶鹤习作","year":2026,"month":0,"id":"cranes","cat":"花鸟","note":"三只丹顶鹤，低头、回首、向前探望。","award":false,"r":2.221875,"src":"images/works/cranes.jpg","thumb":"images/thumbs/cranes.webp"},{"title":"麻雀习作","year":2026,"month":0,"id":"sparrows","cat":"花鸟","note":"同一张纸上，四只小雀各有姿态。","award":false,"r":2.221875,"src":"images/works/sparrows.jpg","thumb":"images/thumbs/sparrows.webp"},{"id":"anime-1","title":"动漫人物","year":2026,"month":0,"cat":"动漫","note":"人物练习 · 五个角色的发色与表情。","r":1,"award":false,"src":"images/works/anime-1.jpg","thumb":"images/thumbs/anime-1.webp"},{"id":"anime-4","title":"动漫习作 04","year":2026,"month":0,"cat":"动漫","note":"人物头像练习 · 暖色发丝与浅绿色眼睛。","r":0.997229916897507,"award":false,"src":"images/works/anime-4.png","thumb":"images/thumbs/anime-4.webp"},{"id":"anime-5","title":"动漫习作 05","year":0,"month":0,"cat":"动漫","note":"服饰练习 · 蓝色裙摆、飘带与金色配饰。","r":0.6670305676855895,"award":false,"src":"images/works/anime-5.png","thumb":"images/thumbs/anime-5.webp"},{"id":"anime-3","title":"动漫习作 03","year":2026,"month":0,"cat":"动漫","note":"双人构图练习 · 两个相对的人物与飘落的花瓣。","r":0.6007509386733417,"award":false,"src":"images/works/anime-3.png","thumb":"images/thumbs/anime-3.webp"},{"id":"anime-2","title":"动漫习作 02","year":2026,"month":0,"cat":"动漫","note":"双人构图练习 · 深浅两组配色与拼贴背景。","r":1.6,"award":false,"src":"images/works/anime-2.png","thumb":"images/thumbs/anime-2.webp"},{"title":"蒙眼小鼠","year":2026,"month":0,"id":"mouse-1","cat":"原创IP","note":"白布遮住了眼睛，圆耳朵却竖得高高的。只靠几根胡须，能找到路吗？","award":false,"r":1,"src":"images/works/mouse-1.jpg","thumb":"images/thumbs/mouse-1.webp"},{"title":"粉耳小鼠","year":2026,"month":0,"id":"mouse-2","cat":"原创IP","note":"从耳尖到脚趾都换成了珊瑚粉，耳朵旁还别了一小段红飘带。","award":false,"r":1,"src":"images/works/mouse-2.jpg","thumb":"images/thumbs/mouse-2.webp"},{"title":"红绳小鼠","year":2026,"month":0,"id":"mouse-3","cat":"原创IP","note":"黑白线条勾出一张小尖脸。耳边一枚红绳结，眼下一颗小黑痣。","award":false,"r":1,"src":"images/works/mouse-3.jpg","thumb":"images/thumbs/mouse-3.webp"},{"title":"簪花小鼠","year":2026,"month":0,"id":"mouse-4","cat":"原创IP","note":"两只耳朵尖染了一点橘红，耳边还藏着一朵小黄花。点一点下方的小鼠，看看它的其他造型。","award":false,"r":1,"src":"images/works/mouse-4.jpg","thumb":"images/thumbs/mouse-4.webp"},{"title":"薄荷小鼠","year":2026,"month":0,"id":"mouse-5","cat":"原创IP","note":"一身清凉的薄荷绿，耳边的两片小叶子也跟着翘了起来。","award":false,"r":1,"src":"images/works/mouse-5.jpg","thumb":"images/thumbs/mouse-5.webp"}],"line":"愿你笔下有山河，眼里有星光。","nick":"徐茹钰","role":"高二美术生 · 中国画","bio":"我从小学习国画，喜欢在远山之间留白，画云，也画水。\n画山水之外，我还设计了一只圆耳朵、长胡须的小鼠。","honor":"江西省美术协会社会艺术水平等级考试九级\n东乡区2026年中小学“忆长征峥嵘岁月 绘时代少年风华”主题书画展一等奖\n东乡区首届青少年中国山水画展入展优秀作品\n江西省第十届青少年书画大赛三等奖","portrait":"images/portrait.jpg","revision":"catalog-19-v1","nativePlace":"江西抚州人","birthday":"12月17日","profileEdition":3}</script>
+<script id="payload" type="application/json">{"items":[{"id":"snow","title":"过雪山","year":2026,"month":11,"cat":"山水","note":"东乡区2026年中小学“忆长征峥嵘岁月 绘时代少年风华”主题书画展一等奖。","r":0.5357142857142857,"award":false,"src":"images/works/snow.jpg","thumb":"images/thumbs/snow.webp"},{"id":"river","title":"黄河落天走东海","year":2025,"month":8,"cat":"山水","note":"家乡博物馆参展作品。明黄与青绿相接，水从群山之间倾泻而下。","r":0.46176046176046176,"award":false,"src":"images/works/river.jpg","thumb":"images/thumbs/river.webp","museum":true},{"id":"summits","title":"临溪山行旅图","year":2025,"month":8,"cat":"山水","note":"家乡博物馆参展作品。山峰之间大幅留白，近处的石桥和溪流隐约可见。","r":0.4510218463706836,"award":false,"src":"images/works/summits.jpg","thumb":"images/thumbs/summits.webp","museum":true},{"title":"万木争春","year":2023,"month":10,"id":"spring","cat":"山水","note":"峰峦之间，一座石桥把两岸的树影连在了一起。","award":false,"r":1.0166666666666666,"src":"images/works/spring.jpg","thumb":"images/thumbs/spring.webp"},{"id":"mist","title":"雾雯芳菲","year":2025,"month":0,"cat":"山水","note":"层层云雾绕过山腰，近处的树木和屋舍临水而立。","r":0.6448362720403022,"award":false,"src":"images/works/mist.jpg","thumb":"images/thumbs/mist.webp"},{"id":"jade","title":"青绿山水习作","year":2025,"month":0,"cat":"山水","note":"青绿山石间点缀着淡粉，屋舍与红叶掩映在山谷里。","r":0.46142754145638065,"award":false,"src":"images/works/jade.jpg","thumb":"images/thumbs/jade.webp"},{"title":"碧水长流","year":2022,"month":0,"id":"stream","cat":"山水","note":"白练从左侧山崖落下，汇入近处的溪流。","award":false,"r":0.6417112299465241,"src":"images/works/stream.jpg","thumb":"images/thumbs/stream.webp"},{"title":"丹顶鹤习作","year":2026,"month":0,"id":"cranes","cat":"花鸟","note":"三只丹顶鹤，低头、回首、向前探望。","award":false,"r":2.221875,"src":"images/works/cranes.jpg","thumb":"images/thumbs/cranes.webp"},{"title":"麻雀习作","year":2026,"month":0,"id":"sparrows","cat":"花鸟","note":"同一张纸上，四只小雀各有姿态。","award":false,"r":2.221875,"src":"images/works/sparrows.jpg","thumb":"images/thumbs/sparrows.webp"},{"id":"anime-1","title":"动漫人物","year":2026,"month":0,"cat":"动漫","note":"人物练习 · 五个角色的发色与表情。","r":1,"award":false,"src":"images/works/anime-1.jpg","thumb":"images/thumbs/anime-1.webp"},{"id":"anime-4","title":"动漫习作 04","year":2026,"month":0,"cat":"动漫","note":"人物头像练习 · 暖色发丝与浅绿色眼睛。","r":0.997229916897507,"award":false,"src":"images/works/anime-4.png","thumb":"images/thumbs/anime-4.webp"},{"id":"anime-5","title":"动漫习作 05","year":0,"month":0,"cat":"动漫","note":"服饰练习 · 蓝色裙摆、飘带与金色配饰。","r":0.6670305676855895,"award":false,"src":"images/works/anime-5.png","thumb":"images/thumbs/anime-5.webp"},{"id":"anime-3","title":"动漫习作 03","year":2026,"month":0,"cat":"动漫","note":"双人构图练习 · 两个相对的人物与飘落的花瓣。","r":0.6007509386733417,"award":false,"src":"images/works/anime-3.png","thumb":"images/thumbs/anime-3.webp"},{"id":"anime-2","title":"动漫习作 02","year":2026,"month":0,"cat":"动漫","note":"双人构图练习 · 深浅两组配色与拼贴背景。","r":1.6,"award":false,"src":"images/works/anime-2.png","thumb":"images/thumbs/anime-2.webp"},{"title":"蒙眼小鼠","year":2026,"month":0,"id":"mouse-1","cat":"原创IP","note":"白布遮住了眼睛，圆耳朵却竖得高高的。只靠几根胡须，能找到路吗？","award":false,"r":1,"src":"images/works/mouse-1.jpg","thumb":"images/thumbs/mouse-1.webp"},{"title":"粉耳小鼠","year":2026,"month":0,"id":"mouse-2","cat":"原创IP","note":"从耳尖到脚趾都换成了珊瑚粉，耳朵旁还别了一小段红飘带。","award":false,"r":1,"src":"images/works/mouse-2.jpg","thumb":"images/thumbs/mouse-2.webp"},{"title":"红绳小鼠","year":2026,"month":0,"id":"mouse-3","cat":"原创IP","note":"黑白线条勾出一张小尖脸。耳边一枚红绳结，眼下一颗小黑痣。","award":false,"r":1,"src":"images/works/mouse-3.jpg","thumb":"images/thumbs/mouse-3.webp"},{"title":"簪花小鼠","year":2026,"month":0,"id":"mouse-4","cat":"原创IP","note":"两只耳朵尖染了一点橘红，耳边还藏着一朵小黄花。点一点下方的小鼠，看看它的其他造型。","award":false,"r":1,"src":"images/works/mouse-4.jpg","thumb":"images/thumbs/mouse-4.webp"},{"title":"薄荷小鼠","year":2026,"month":0,"id":"mouse-5","cat":"原创IP","note":"一身清凉的薄荷绿，耳边的两片小叶子也跟着翘了起来。","award":false,"r":1,"src":"images/works/mouse-5.jpg","thumb":"images/thumbs/mouse-5.webp"},{"id":"cert-2026-08","title":"江西省第十届青少年书画大赛","year":2026,"month":8,"cat":"证书","note":"美术青少年B组三等奖","award":true,"r":1.3953125,"src":"images/works/cert-2026-08.jpg","thumb":"images/thumbs/cert-2026-08.webp"},{"id":"cert-2025-08","title":"东乡区首届青少年中国画山水画展","year":2025,"month":8,"day":12,"cat":"证书","note":"优秀作品\n“稚笔绘山河·文化润童心”","award":true,"r":0.872651356993737,"src":"images/works/cert-2025-08.jpg","thumb":"images/thumbs/cert-2025-08.webp"},{"id":"cert-2025-07","title":"首届“抚州之星”少儿公益艺术活动","year":2025,"month":7,"cat":"证书","note":"美术组三等奖\n获奖作品《山居秋暝》\n“投我以木桃，报之以琼瑶”","award":true,"r":1.461111111111111,"src":"images/works/cert-2025-07.jpg","thumb":"images/thumbs/cert-2025-07.webp"},{"id":"cert-2023-06","title":"江西省第七届青少年书画大赛","year":2023,"month":6,"cat":"证书","note":"美术青少年A组二等奖","award":true,"r":1.4109375,"src":"images/works/cert-2023-06.jpg","thumb":"images/thumbs/cert-2023-06.webp"}],"line":"愿你笔下有山河，眼里有星光。","nick":"徐茹钰","role":"高二美术生 · 中国画","bio":"我系统学习了中国美院山水画课程和现代山水画创作。\n画山水之外，我还设计了一只圆耳朵、长胡须的小鼠。","honor":"社会艺术水平等级考试九级\n东乡区2026年中小学“忆长征峥嵘岁月 绘时代少年风华”主题书画展一等奖\n江西省第十届青少年书画大赛美术青少年B组三等奖\n东乡区首届青少年中国画山水画展优秀作品\n首届“抚州之星”少儿公益艺术活动美术组三等奖\n江西省第七届青少年书画大赛美术青少年A组二等奖","portrait":"images/portrait.jpg","revision":"catalog-19-v1","nativePlace":"江西抚州人","birthday":"12月17日","profileEdition":3,"certEdition":1}</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -424,7 +507,7 @@ links.forEach(a=>a.classList.toggle('active',a===active))
 }
 links.forEach(a=>a.onclick=()=>{target=a;setTimeout(highlight,500)})
 addEventListener('scroll',highlight,{passive:true});
-const displayDate=i=>!i.year?'未标年':i.year+'年'+(i.month?i.month+'月':'')
+const displayDate=i=>!i.year?'未标年':i.year+'年'+(i.month?i.month+'月':'')+(i.day?i.day+'日':'')
 const compareDate=(a,b)=>b.year-a.year||(b.month||0)-(a.month||0)
 function displayItem(i,items){list=items;pos=items.indexOf(i);showPhoto();openDlg('view')}
 function preview(i){
@@ -471,11 +554,20 @@ function ipShow(){
  if(n<0)n=Math.max(0,ips.findIndex(x=>x.id==='mouse-4'))
  choose(ips[n],n)
 }
+function keepEnding(root,line){
+ const match=line.match(/(和现代山水画创作。|圆耳朵、长胡须的小鼠。|少儿公益艺术活动美术组三等奖|美术(?:青少年[AB])?组[一二三]等奖|优秀作品)$/)
+ if(!match){root.append(line);return}
+ const end=document.createElement('span')
+ end.textContent=match[0]
+ root.append(line.slice(0,match.index),end)
+}
+
+
 function showRecognitions(){
  const root=$('honorText')
  const entries=(state.honor||'').split(/\r?\n/).map(t=>t.trim()).filter(Boolean)
  root.hidden=!entries.length
- root.replaceChildren(...entries.map(line=>{const p=document.createElement('p');if(line.includes('忆长征峥嵘岁月 绘时代少年风华')){const k=line.indexOf('绘时代少年风华');p.append(line.slice(0,k),document.createElement('br'),line.slice(k))}else p.textContent=line;return p}))
+ root.replaceChildren(...entries.map(line=>{const p=document.createElement('p');if(line.includes('忆长征峥嵘岁月 绘时代少年风华')){const k=line.indexOf('绘时代少年风华');p.append(line.slice(0,k),document.createElement('br'),line.slice(k))}else keepEnding(p,line);return p}))
 }
 function showMuseum(){
  const works=state.items.filter(i=>i.museum&&!i.award)
@@ -495,6 +587,77 @@ function showMuseum(){
  root.append(text,pics)
 }
 
+let certificateId
+function renderCertificates(items){
+ const frame=$('certs'),stack=$('certStack'),choices=$('certChoices')
+ frame.hidden=!items.length
+ choices.replaceChildren()
+ stack.replaceChildren()
+ if(!items.length)return
+ $('certNav').hidden=items.length<2
+ let current=Math.max(0,items.findIndex(item=>item.id===certificateId))
+ const number=n=>String(n).padStart(2,'0')
+ function select(n){
+   current=(n+items.length)%items.length
+   const item=items[current]
+   certificateId=item.id
+   const layers=[]
+   for(let offset=0;offset<Math.min(4,items.length);offset++){
+     const photo=preview(items[(current+offset)%items.length])
+     if(offset)photo.alt=''
+     photo.draggable=false
+     layers.push(photo)
+   }
+   stack.replaceChildren(...layers)
+   stack.setAttribute('aria-label','放大查看'+item.title+'证书')
+   $('certDate').textContent=displayDate(item)
+   $('certCount').textContent=number(current+1)+' / '+number(items.length)
+   $('certEvent').textContent=item.title
+   const [prize,...extra]=(item.note||'').split(/\r?\n/)
+   $('certPrize').textContent=prize
+   $('certNote').textContent=extra.join('\n')
+   Array.from(choices.children).forEach((button,i)=>button.setAttribute('aria-pressed',i===current))
+   const choice=choices.children[current]
+   if(choice)choices.scrollLeft=choice.offsetLeft-(choices.clientWidth-choice.offsetWidth)/2
+ }
+ items.forEach((item,index)=>{
+   const button=document.createElement('button')
+   button.type='button'
+   button.setAttribute('aria-label','第'+(index+1)+'张，'+item.title)
+   const picture=preview(item)
+   picture.alt=''
+   button.append(picture)
+   button.onclick=()=>select(index)
+   choices.append(button)
+ })
+ select(current)
+ $('certPrev').onclick=()=>select(current-1)
+ $('certNext').onclick=()=>select(current+1)
+ frame.onkeydown=e=>{
+   if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return
+   e.preventDefault()
+   select(current+(e.key==='ArrowRight'?1:-1))
+   if(choices.contains(e.target))choices.children[current].focus({preventScroll:true})
+ }
+ let start
+ stack.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+ stack.ontouchcancel=()=>{start=null}
+ stack.ontouchend=e=>{
+   if(!start||items.length<2)return
+   const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY
+   start=null
+   if(Math.abs(dx)>38&&Math.abs(dx)>1.3*Math.abs(dy)){
+     if(e.cancelable)e.preventDefault()
+     select(current+(dx<0?1:-1))
+   }
+ }
+ stack.onclick=$('certOpen').onclick=()=>displayItem(items[current],items)
+ frame.syncSelection=item=>{
+   const n=items.indexOf(item)
+   if(n>=0&&n!==current)select(n)
+ }
+}
+
 function exhibitShow(){
  const exhibits=honors.filter(i=>i.cat==='参展'),certs=honors.filter(i=>i.cat!=='参展')
  $('exhibits').replaceChildren()
@@ -506,7 +669,7 @@ function exhibitShow(){
   info.querySelector('em').textContent=i.note
   b.append(preview(i),info);b.onclick=()=>displayItem(i,exhibits);$('exhibits').append(b)
  }
- $('certs').replaceChildren(...certs.map(x=>card(x,certs)))
+ renderCertificates(certs)
 }
 
 function card(item,items,compact=false){
@@ -535,7 +698,7 @@ $('portrait').src=state.portrait
 for(let k of ['nick','role','bio','nativePlace','birthday']){$(k).textContent=state[k]||'';if(k==='nativePlace'||k==='birthday')$(k).parentElement.hidden=!state[k]}
 document.title=state.nick+' · 拾墨集'
 $('basics').hidden=!state.nativePlace&&!state.birthday
-showRecognitions();showMuseum();
+$('bio').replaceChildren();(state.bio||'').split(/\r?\n/).forEach((line,n)=>{if(n)$('bio').append(document.createElement('br'));keepEnding($('bio'),line)});showRecognitions();showMuseum();
 
 $('wish').textContent=state.line;
 let real=state.items.filter(i=>!i.award&&i.cat!=='原创IP');
@@ -549,7 +712,7 @@ let y=$('year').value;$('year').replaceChildren(new Option('全部年份',''),..
 if(art.some(x=>x.year==y))$('year').value=y;
 gallery();
 exhibitShow();$('noCert').hidden=!!honors.length||!$('museumSet').hidden;
-let all=state.items.length?[...state.items].sort(compareDate):demos;
+let all=state.items.length?state.items.filter(i=>!i.award||i.cat==='参展').sort(compareDate):demos;
 $('years').replaceChildren();
 for(let n of new Set(all.map(x=>x.year))){
 let r=document.createElement('div'),h=document.createElement('h3'),g=document.createElement('div');r.className='year';h.textContent=n||'未标年';if(!n)r.classList.add('unknown');
@@ -563,6 +726,7 @@ $('photo').onclick=$('zoom').onclick=()=>zoom(!$('stage').classList.contains('zo
 function showPhoto(inc=0){
 pos=(list.length+pos+inc)%list.length;let i=list[pos];zoom(false);
 $('photo').src=i.src;$('photo').alt=i.title;
+if(i.award)$('certs').syncSelection?.(i);
 $('desc').querySelector('h3').textContent=i.title;
 $('desc').querySelector('p').textContent=i.cat+' · '+displayDate(i)+(i.note?'\n'+i.note:'');
 $('prev').hidden=$('next').hidden=list.length<2;
